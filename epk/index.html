@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0a0a0a; --ink: #f2f2f2; --muted: #a3a3a3; --rule: rgba(255,255,255,.16); --accent: #f2f2f2; --accent-ink: #0a0a0a;
+  --bg: #0a0a0a; --ink: #f2f2f2; --muted: #c4c4c4; --rule: rgba(255,255,255,.16); --accent: #f2f2f2; --accent-ink: #0a0a0a;
   --display: "Syne", "Helvetica Neue", Arial, sans-serif;
   --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
   color-scheme: dark;
@@ -18,13 +18,13 @@
 html { background: var(--bg); overflow-x: hidden; }
 /* Forest background + moving effects */
 .forest{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
-.forest .img{position:absolute;inset:-6%;background:url(/images/forest.jpg) 50% 50%/cover no-repeat;
-  filter:grayscale(1) brightness(.45) contrast(1.15);animation:drift 60s ease-in-out infinite alternate}
-.forest .tint{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.7),rgba(8,8,8,.6) 40%,rgba(8,8,8,.85))}
+.forest .img{position:absolute;inset:0;background:url(/images/forest.jpg) 50% 50%/cover no-repeat;
+  filter:grayscale(1) brightness(.7) contrast(1.12)}
+.forest .tint{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.55),rgba(8,8,8,.45) 40%,rgba(8,8,8,.75))}
 .forest canvas{position:absolute;inset:0;width:100%;height:100%}
 @keyframes drift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-1.5%)}}
 @media (prefers-reduced-motion:reduce){.forest .img{animation:none}}
-.wrap { position: relative; z-index: 1; }
+.wrap { position: relative; z-index: 1; text-shadow: 0 1px 2px rgba(0,0,0,.7), 0 0 18px rgba(0,0,0,.5); }
 * { box-sizing: border-box; }
 body { margin: 0; background: transparent; color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.6; }
 a { color: inherit; }
