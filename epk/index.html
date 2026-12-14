@@ -3,35 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0a">
 <title>Deniz Gülercan EPK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  /* layout: photo-led. Text beside a tall portrait, one wide banner photo, then venues and booking; greens throughout */
-  --bg: #e9f0e6;
-  --ink: #0e2418;
-  --muted: #527060;
-  --rule: #bfd0c3;
-  --accent: #14804a;
-  --accent-ink: #ffffff;
+  --bg: #0a0a0a; --ink: #f2f2f2; --muted: #a3a3a3; --rule: rgba(255,255,255,.16); --accent: #f2f2f2; --accent-ink: #0a0a0a;
   --display: "Syne", "Helvetica Neue", Arial, sans-serif;
   --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0c1a12; --ink: #e6f2e9; --muted: #8fae9b; --rule: #25402f; --accent: #4fd68b; --accent-ink: #0c1a12;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #0c1a12; --ink: #e6f2e9; --muted: #8fae9b; --rule: #25402f; --accent: #4fd68b; --accent-ink: #0c1a12;
   color-scheme: dark;
 }
+html { background: var(--bg); overflow-x: hidden; }
+/* Forest background + moving effects */
+.forest{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.forest .img{position:absolute;inset:-6%;background:url(https://i1.sndcdn.com/visuals-001253526625-TY7f7c-t2480x520.jpg) 50% 50%/cover no-repeat;
+  filter:grayscale(1) brightness(.45) contrast(1.15);animation:drift 60s ease-in-out infinite alternate}
+.forest .tint{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,8,8,.7),rgba(8,8,8,.6) 40%,rgba(8,8,8,.85))}
+.forest canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes drift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-2%,-1.5%)}}
+@media (prefers-reduced-motion:reduce){.forest .img{animation:none}}
+.wrap { position: relative; z-index: 1; }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.6; }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--body); font-size: 18px; line-height: 1.6; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
@@ -49,9 +44,9 @@ h1 span { display: block; color: var(--accent); }
 
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 64px; }
 .shot { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: #000; color: #fff; text-decoration: none; }
-.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; filter: grayscale(1); }
 .shot:hover img, .shot:focus-visible img { transform: scale(1.04); }
-.cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(to top, rgba(4,20,12,.82), rgba(4,20,12,0)); display: flex; justify-content: space-between; align-items: end; gap: 10px; }
+.cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 18px 18px; background: linear-gradient(to top, rgba(8,8,8,.82), rgba(8,8,8,0)); display: flex; justify-content: space-between; align-items: end; gap: 10px; }
 .cap strong { font-family: var(--display); font-size: 26px; line-height: 1.05; }
 .cap small { display: block; font-size: 14px; opacity: .88; }
 .arrow { font-size: 28px; line-height: 1; }
@@ -86,6 +81,7 @@ footer a:hover { color: var(--accent); }
 </style>
 </head>
 <body>
+<div class="forest" aria-hidden="true"><div class="img"></div><div class="tint"></div><canvas id="fx"></canvas></div>
 <div class="wrap">
   <div class="top label"><span>Electronic Press Kit</span><span>Berlin, Germany</span></div>
 
@@ -165,5 +161,6 @@ document.getElementById('copy').addEventListener('click', function () {
   } catch (e) { s.textContent = 'Copy failed. Select the address above.'; }
 });
 </script>
+<script src="/forest.js" defer></script>
 </body>
 </html>
