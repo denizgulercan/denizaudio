@@ -53,6 +53,18 @@ h1 span { display: block; color: var(--accent); }
 .dl { position: absolute; top: 14px; right: 14px; padding: 8px 14px; background: rgba(255,255,255,.92); color: #000; font: 700 14px var(--body); text-decoration: none; border-radius: 999px; }
 .dl:hover, .dl:focus-visible { background: #fff; }
 
+.sets { padding: 48px 0 0; margin-bottom: 64px; border-top: 1px solid var(--rule); }
+.sets .pair { margin-bottom: 0; }
+.video { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.video img, .video iframe { width: 100%; height: 100%; display: block; border: 0; object-fit: cover; }
+.video img { filter: grayscale(1) contrast(1.05); transition: transform .5s ease; }
+.video:hover img, .video:focus-visible img { transform: scale(1.04); }
+.play { position: absolute; inset: 0; margin: auto; width: 68px; height: 68px; border-radius: 50%; background: rgba(255,255,255,.92); display: grid; place-items: center; }
+.play svg { width: 26px; height: 26px; margin-left: 4px; fill: #0a0a0a; }
+.vcap { margin: 14px 0 0; }
+.vcap strong { display: block; font-size: 20px; }
+.vcap span { color: var(--muted); font-size: 16px; }
+
 .info { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--rule); }
 h2 { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin: 10px 0 22px; text-wrap: balance; }
 .venues { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 28px; }
@@ -112,6 +124,26 @@ footer a:hover { color: var(--accent); }
     </div>
   </section>
 
+  <section class="sets">
+    <h2>Live sets</h2>
+    <div class="pair">
+      <div>
+        <a class="video" href="https://www.youtube.com/watch?v=KL8Lf6eo4mU" data-yt="KL8Lf6eo4mU" data-title="Deniz Gülercan at Noh Radio, December 2026" target="_blank" rel="noopener" aria-label="Play Deniz Gülercan at Noh Radio, December 2026">
+          <img src="https://i.ytimg.com/vi/KL8Lf6eo4mU/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+        </a>
+        <p class="vcap"><strong>Noh Radio, Istanbul</strong><span>December 2026 · Dub, electro, jungle</span></p>
+      </div>
+      <div>
+        <a class="video" href="https://www.youtube.com/watch?v=CxC54ZMuORs" data-yt="CxC54ZMuORs" data-title="Deniz Gülercan at Noh Radio, December 2024" target="_blank" rel="noopener" aria-label="Play Deniz Gülercan at Noh Radio, December 2024">
+          <img src="https://i.ytimg.com/vi/CxC54ZMuORs/maxresdefault.jpg" alt="" width="1280" height="720" loading="lazy">
+          <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg></span>
+        </a>
+        <p class="vcap"><strong>Noh Radio, Istanbul</strong><span>December 2024</span></p>
+      </div>
+    </div>
+  </section>
+
   <section class="info">
     <div>
       <h2>Venues</h2>
@@ -150,6 +182,22 @@ footer a:hover { color: var(--accent); }
   </footer>
 </div>
 <script>
+document.querySelectorAll('[data-yt]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var box = document.createElement('div'), f = document.createElement('iframe');
+    box.className = 'video';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
+    f.title = a.dataset.title;
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  });
+});
 document.getElementById('copy').addEventListener('click', function () {
   var s = document.getElementById('status');
   try {
